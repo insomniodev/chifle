@@ -1,0 +1,51 @@
+Wrap long lines instead of cutting them|
+|
+Cut lines hid the end of exactly the|
+changes that needed reading. See|
+https://example.com/a/very/long/link/tha|
+t/cannot/be/broken/at/a/space/anywhere/i|
+n/it for the discussion.|
+|
+Ana Example · Mon 15 Jun 2026 10:00|
+[main]|
+|
+internal/ui/diff.go                +6 −4|
+┄ L46 · func (m *Model) renderLine(lin… |
+ 46   |
+ 47   |
+ 48 - runcate(line, w)|
+ 48 + rap(line, w, indent) // a deliber…|
+ 49 + ppend(rows, line)|
+ 50 + "日本語のテキスト 🎉"|
+ 51   |
+ 52   |
+ 53   |
+┄ L82 · func summary(files []File) str… |
+ 82   ed := stat(files)|
+ 81 - nd(names, f.name)|
+ 82 - printf("%d files changed, %d inse…|
+ 83 + nd(names, f.path)|
+ 84 + printf("%d files changed, %d line…|
+ 85   |
+┄ L122 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+122   |
+121 - |
+123 + |
+      no newline at end of file|
+|
+package-lock.json                  +1 −1|
+▸ 2 changed lines hidden · enter shows|
+|
+renamed …long directory name/new-name.md|
+  from … long directory name/old-name.md|
+|
+new assets/logo.png                     |
+  binary file|
+|
+deleted LICENSE                       −2|
+┄ L1 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+1 - |
+2 - |
+|
+run.sh                                  |
+  mode 100644 → 100755|

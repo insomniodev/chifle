@@ -1,0 +1,6 @@
+    internal/ui/diff.go            +6 −4|
+    package-lock.json              +1 −1|
+▸ → …g directory name/new-name.md       |
+  + assets/logo.png               binary|
+  − LICENSE                           −2|
+    run.sh                              |

@@ -1,0 +1,30 @@
+[package]
+name = "chifle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A small, read-only terminal viewer for git history, built for narrow screens"
+publish = false
+
+[dependencies]
+crossterm = { version = "0.29", features = ["osc52"] }
+jiff = "1.1.0"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+signal-hook = "0.3"
+unicode-segmentation = "1.13.3"
+unicode-width = "0.2.3"
+
+[dev-dependencies]
+proptest = "1.12.0"
+tempfile = "3.27.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.release]
+lto = "thin"
+strip = true

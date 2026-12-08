@@ -1,0 +1,29 @@
+Wrap long lines instead of cutting them|
+|
+Cut lines hid the end of exactly the changes that needed|
+reading. See|
+https://example.com/a/very/long/link/that/cannot/be/broken/a|
+t/a/space/anywhere/in/it for the discussion.|
+|
+Ana Example · Mon 15 Jun 2026 10:00|
+[main]|
+|
+internal/ui/diff.go                                    +6 −4|
+▸ 10 changed lines hidden · enter shows|
+|
+package-lock.json                                      +1 −1|
+▸ 2 changed lines hidden · enter shows|
+|
+renamed docs/a rather long directory name/new-name.md       |
+  from docs/a rather long directory name/old-name.md|
+|
+new assets/logo.png                                         |
+  binary file|
+|
+deleted LICENSE                                           −2|
+┄ L1 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+- MIT|
+- Copyright|
+|
+run.sh                                                      |
+  mode 100644 → 100755|

@@ -1,0 +1,48 @@
+Wrap long lines instead of cutting them|
+|
+Cut lines hid the end of exactly the changes that needed reading. See|
+https://example.com/a/very/long/link/that/cannot/be/broken/at/a/space/anywhere/in/it for the discussion.|
+|
+Ana Example · Mon 15 Jun 2026 10:00|
+[main]|
+|
+internal/ui/diff.go                                                                                                +6 −4|
+┄ L46 · func (m *Model) renderLine(line string, width int) string { ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+ 46       w := m.width                                     │ 46       w := m.width|
+ 47       if w <= 0 {                                      │ 47       if w <= 0 {|
+ 48 -         line = truncate(line, w)                     │ 48 +         line = wrap(line, w, indent) // a |
+                                                           │      ↪ deliberately long comment, so that this line has to |
+                                                           │      ↪ wrap on narrow screens|
+                                                           │ 49 +         rows = append(rows, line)|
+                                                           │ 50 +         名前 := "日本語のテキスト 🎉"|
+ 49       }                                                │ 51       }|
+ 50       return line                                      │ 52       return line|
+ 51   }                                                    │ 53   }|
+┄ L82 · func summary(files []File) string { ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+ 80       added, deleted := stat(files)                    │ 82       added, deleted := stat(files)|
+ 81 -     names = append(names, f.name)                    │ 83 +     names = append(names, f.path)|
+ 82 -     return fmt.Sprintf("%d files changed, %d         │ 84 +     return fmt.Sprintf("%d files changed, %d lines |
+      ↪ insertions(+), %d deletions(-)", len(files),       │      ↪ added, %d lines deleted", len(files), added, |
+      ↪ added, deleted)                                    │      ↪ deleted)|
+ 83   }                                                    │ 85   }|
+┄ L122 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+120   // tail                                              │122   // tail|
+121 - old tail                                             │123 + new tail|
+      no newline at end of file|
+|
+package-lock.json                                                                                                  +1 −1|
+▸ 2 changed lines hidden · enter shows|
+|
+renamed docs/a rather long directory name/new-name.md                                                                   |
+  from docs/a rather long directory name/old-name.md|
+|
+new assets/logo.png                                                                                                     |
+  binary file|
+|
+deleted LICENSE                                                                                                       −2|
+┄ L1 ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄|
+1 - MIT                                                    │|
+2 - Copyright                                              │|
+|
+run.sh                                                                                                                  |
+  mode 100644 → 100755|

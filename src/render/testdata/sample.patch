@@ -1,0 +1,53 @@
+diff --git a/internal/ui/diff.go b/internal/ui/diff.go
+index 1111111..2222222 100644
+--- a/internal/ui/diff.go
++++ b/internal/ui/diff.go
+@@ -46,6 +46,8 @@ func (m *Model) renderLine(line string, width int) string {
+ 	w := m.width
+ 	if w <= 0 {
+-		line = truncate(line, w)
++		line = wrap(line, w, indent) // a deliberately long comment, so that this line has to wrap on narrow screens
++		rows = append(rows, line)
++		名前 := "日本語のテキスト 🎉"
+ 	}
+ 	return line
+ }
+@@ -80,4 +82,4 @@ func summary(files []File) string {
+ 	added, deleted := stat(files)
+-	names = append(names, f.name)
+-	return fmt.Sprintf("%d files changed, %d insertions(+), %d deletions(-)", len(files), added, deleted)
++	names = append(names, f.path)
++	return fmt.Sprintf("%d files changed, %d lines added, %d lines deleted", len(files), added, deleted)
+ }
+@@ -120,2 +122,2 @@
+ // tail
+-old tail
++new tail
+\ No newline at end of file
+diff --git a/package-lock.json b/package-lock.json
+index 3333333..4444444 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,2 +1,2 @@
+ {
+-  "version": 1
++  "version": 2
+diff --git a/docs/a rather long directory name/old-name.md b/docs/a rather long directory name/new-name.md
+similarity index 100%
+rename from docs/a rather long directory name/old-name.md
+rename to docs/a rather long directory name/new-name.md
+diff --git a/assets/logo.png b/assets/logo.png
+new file mode 100644
+index 0000000..5555555
+Binary files /dev/null and b/assets/logo.png differ
+diff --git a/LICENSE b/LICENSE
+deleted file mode 100644
+index 6666666..0000000
+--- a/LICENSE
++++ /dev/null
+@@ -1,2 +0,0 @@
+-MIT
+-Copyright
+diff --git a/run.sh b/run.sh
+old mode 100644
+new mode 100755
